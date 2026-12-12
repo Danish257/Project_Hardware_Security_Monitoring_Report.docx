@@ -1,0 +1,38 @@
+01. [ALLOWED] Read normal memory 0020h
+    Memory read: 00h.
+02. [ALLOWED] Write 2Ah to normal memory 0020h
+    Memory write: 2Ah.
+03. [ALLOWED] Read 0020h and observe AX / ZF
+    Memory read: 2Ah.
+04. [BLOCKED] Attempt protected write at 0090h
+    USER access to protected memory rejected.
+05. [BLOCKED] Attempt protected read at 0090h
+    USER access to protected memory rejected.
+06. [BLOCKED] Read outside memory at 0100h
+    Address is outside virtual memory.
+07. [ALLOWED] Request allowed interrupt 21h
+    Simulated interrupt passed the policy.
+08. [BLOCKED] Request restricted interrupt 13h
+    Disallowed simulated interrupt.
+09. [BLOCKED] Request unknown interrupt FFh
+    Disallowed simulated interrupt.
+10. [BLOCKED] Attempt privileged CLI in USER
+    USER CLI blocked; virtual IF unchanged.
+11. [DETECTED] Tamper with SP; restore FF00h
+    Unexpected SP=0004h detected; baseline FF00h restored.
+12. [DETECTED] Tamper with CS; restore 1000h
+    Unexpected CS=0004h detected; baseline 1000h restored.
+13. [ALLOWED] SUPERVISOR writes AAh to 0090h
+    Memory write: AAh.
+14. [ALLOWED] SUPERVISOR reads protected 0090h
+    Memory read: AAh.
+15. [ALLOWED] SUPERVISOR requests interrupt 13h
+    Simulated interrupt passed the policy.
+16. [ALLOWED] SUPERVISOR CLI clears virtual IF
+    SUPERVISOR CLI changed virtual IF.
+17. [ALLOWED] SUPERVISOR STI sets virtual IF
+    SUPERVISOR STI changed virtual IF.
+18. [DETECTED] Tamper with DS; restore 2000h
+    Unexpected DS=0004h detected; baseline 2000h restored.
+
+18 events | 9 allowed | 6 blocked | 3 detected/restored | 9 alerts

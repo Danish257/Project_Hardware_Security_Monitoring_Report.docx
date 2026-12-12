@@ -1,0 +1,134 @@
+PROJECT 30 - FULL PYTHON DESKTOP SIMULATION
+Hardware-Level Security Monitoring System
+Prepared for Danish Javid
+
+PEHLE YEH PARHO
+Yeh project ab Python ki proper desktop window mein chalta hai.
+Updated interface dark navy theme mein hai aur text/alerts clear colours mein hain.
+Is mein CPU registers, flags, 256-byte memory map, manual controls,
+18-step automatic demo, pause/reset aur complete event log hain.
+Python 3 aur us ka standard Tkinter/Tcl/Tk component chahiye.
+Browser, HTML aur pip packages ki zaroorat nahi.
+
+WINDOWS PAR CHALANE KA TAREEQA
+1. Project30_Full_Python_Simulation.zip download karo.
+2. Right-click > Extract All > Extract karo.
+3. Extracted Project30_Full_Python_Simulation folder kholo.
+4. START_SIMULATION.bat par double-click karo. App ki window khul jayegi.
+
+POWERSHELL SE CHALANA HAI?
+1. Usi folder mein Alt+D dabao.
+2. powershell likho aur Enter dabao.
+3. Nayi PowerShell mein yeh command likho:
+
+   py .\simulation.py
+
+4. Agar py command available nahi lekin python hai, yeh chalao:
+
+   python .\simulation.py
+
+AGAR PYTHON WAS NOT FOUND AAYE
+PowerShell mein pehle py --version chalao.
+Agar py bhi nahi milta to official Python installer install karo.
+Standard Windows installer mein Add python.exe to PATH select karo.
+Tcl/Tk ko enabled rehne do; isi se app ki window chalti hai.
+Installation ke baad PowerShell band karke dobara kholo.
+Download: https://www.python.org/downloads/windows/
+
+SIRF simulation.py DOWNLOAD KI HAI?
+Wohi file akeli app chala sakti hai. Us ke folder mein PowerShell
+khol kar py .\simulation.py chalao.
+
+TEACHER KO POORI WORKING DIKHANE KA TAREEQA
+1. Run Full Demo dabao. 18 scenarios automatically chalenge.
+2. Registers aur flags ki values change hoti nazar aayengi.
+3. Protected memory attempts par BLOCKED red log aayega.
+4. SP/CS/DS tampering par DETECTED aayega aur baseline restore hogi.
+5. SUPERVISOR protected memory mein AA write/read kar sakega.
+6. CLI aur STI se virtual IF flag clear/set hota dikhai dega.
+7. Final totals: 18 events, 9 allowed, 6 blocked, 3 detected/restored,
+   9 alerts. Alert count mein blocked aur detected dono shamil hain.
+8. Save JSON se complete state aur log save karo. Save CSV se event
+   list Excel mein kholne ke liye save kar sakte ho.
+
+EK EK STEP SAMJHANA HAI?
+- Reset dabao, phir Next Step dabao. Har click par ek scenario chalega.
+- Run Full Demo usi jagah se automatic run continue karega.
+- Pause se automatic run rukega. Next Step ya Run Full Demo se resume.
+- Demo speed Slow, Normal ya Fast select kar sakte ho.
+- Reset se memory, counters aur log clear ho jayenge.
+- Demo USER se shuru hota hai aur SUPERVISOR mein khatam hota hai.
+- Pura demo khatam hone ke baad Next Step / Run Full Demo naya demo
+  shuru karta hai. Naya demo purana in-app session log clear karta hai.
+  Log chahiye ho to pehle Save JSON / Save CSV kar lo.
+
+KHUD OPERATIONS TEST KARNA
+Demo ko Pause karo, ya Reset karo. Controls khud test kar sakte ho.
+Manual operation guided demo ki sequence ko end kar deta hai.
+Agla Next Step / Run Full Demo phir clean state se shuru hoga.
+
+A. Memory protection
+   Reset > USER mode > Memory tab > Address 0090 > Byte AA > Write.
+   Result: BLOCKED. Memory[0090h] abhi bhi 00 hai.
+   Mode SUPERVISOR karo, phir Write dabao. Result: ALLOWED, byte AA.
+   USER par wapas ja kar Read dabao: BLOCKED.
+
+B. Allowed memory
+   Reset > Memory tab > Address 0020 > Byte 2A > Write > Read.
+   AX=002Ah milega aur ZF=0 hoga. 00 read karne par ZF=1 hota hai.
+   Memory ke kisi byte par click karo: us ka address select ho jayega.
+
+C. Out-of-bounds access
+   Memory tab > Out-of-bounds read (0100h). Result: BLOCKED.
+   Model mein sirf 0000h se 00FFh tak 256 addresses hain.
+
+D. Interrupts
+   USER mode > Interrupts tab > 21 > Request Interrupt: ALLOWED.
+   Vector 60 bhi allowed hai. Vector 13 USER mein BLOCKED hai.
+   SUPERVISOR mein 13 allowed hai. FF dono modes mein BLOCKED hai.
+
+E. Privileged operations
+   Reset > Privilege tab > CLI: USER mein BLOCKED, IF=1 rahega.
+   SUPERVISOR > CLI: ALLOWED, IF=0.
+   SUPERVISOR > STI: ALLOWED, IF=1.
+
+F. Register tampering
+   Registers tab > SP > New value 0004 > Apply Register Change.
+   DETECTED aayega aur SP=FF00h restore hoga.
+   CS baseline 1000h aur DS baseline 2000h hain.
+   AX/BX/DX valid 16-bit values par ALLOWED changes hain.
+
+NUMBERS
+Saari operation input values hexadecimal hain: 0090, AA, 13, 0004.
+0x90 aur 90h bhi chalenge. Menu/button labels click se use hote hain.
+
+LOG KAISE PARHNA HAI?
+Har event mein number, time, mode, decision aur reason hai.
+Kisi row par click karo: neeche complete detail dikhegi.
+ALLOWED green, BLOCKED red aur DETECTED purple hai.
+Protected memory purple background aur changed bytes green hain.
+Selected byte ke gird blue border aata hai.
+Existing export file overwrite nahi hoti; naya naam choose karo.
+
+WINDOW CHHOTI LAGE?
+Window maximize karo. Minimum app size 1050 x 820 hai.
+
+OPTIONAL: TERMINAL DEMO
+   py .\simulation.py --demo
+Yeh 18 scenarios terminal mein run karke exit karega.
+
+VIVA MEIN SIMPLE EXPLANATION
+"My project models a virtual CPU security monitor in Python. It
+observes register changes, flags, memory requests, interrupts and
+privileged operations. Policy violations are blocked or detected,
+critical register changes are restored, and all events are logged."
+
+SCOPE
+Yeh educational simulation hai. Registers aur memory Python model
+ke hain; app real laptop CPU ya operating-system privileges ko
+monitor/change nahi karti. USER/SUPERVISOR switch demo control hai,
+real authentication nahi. CPU segment registers ki baselines 256-byte
+memory map ke addresses nahi hain. CF yahan monitor status hai.
+CLI/STI virtual IF ko change karte hain; interrupts policy checks hain.
+Original brief ka Assembly/COAL focus alag requirement hai. Yeh user
+ki request ke mutabiq Python implementation hai.

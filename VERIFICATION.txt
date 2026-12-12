@@ -1,0 +1,43 @@
+Project 30 - Full Python desktop simulation - dark theme revision
+25 tests passed; no skipped tests.
+Dark interface visually inspected after a full demonstration.
+Actual Tk widgets tested with a virtual desktop display.
+Verified policy enforcement, manual controls, all 18 scenarios,
+timer-driven animation, pause/resume, reset, state synchronization,
+memory selection, visible event detail and JSON/CSV exports.
+Environment: Linux, Python 3.12.16.
+The Windows launcher is supplied; native Windows execution was not available here.
+
+Reproduce from the extracted project folder:
+py -m unittest discover -s tests -v
+
+test_automatic_run_uses_timers_and_stops_at_eighteen (test_desktop.DesktopTests.test_automatic_run_uses_timers_and_stops_at_eighteen) ... ok
+test_event_details_remain_visible_at_default_window_size (test_desktop.DesktopTests.test_event_details_remain_visible_at_default_window_size) ... ok
+test_full_step_demo_updates_table_registers_flags_and_memory (test_desktop.DesktopTests.test_full_step_demo_updates_table_registers_flags_and_memory) ... ok
+test_invalid_input_reports_error_without_event_or_crash (test_desktop.DesktopTests.test_invalid_input_reports_error_without_event_or_crash) ... ok
+test_memory_click_selects_address_without_reading_protected_memory (test_desktop.DesktopTests.test_memory_click_selects_address_without_reading_protected_memory) ... ok
+test_pause_resume_and_reset_cancel_pending_demo_callbacks (test_desktop.DesktopTests.test_pause_resume_and_reset_cancel_pending_demo_callbacks) ... ok
+test_real_manual_buttons_apply_memory_policy_and_update_widgets (test_desktop.DesktopTests.test_real_manual_buttons_apply_memory_policy_and_update_widgets) ... ok
+test_restarting_demo_replaces_old_rows_and_manual_action_starts_new_sequence (test_desktop.DesktopTests.test_restarting_demo_replaces_old_rows_and_manual_action_starts_new_sequence) ... ok
+test_selected_event_shows_full_details (test_desktop.DesktopTests.test_selected_event_shows_full_details) ... ok
+test_each_scenario_has_the_expected_decision (test_desktop.ScenarioTests.test_each_scenario_has_the_expected_decision) ... ok
+test_json_and_csv_export_all_events_and_preserve_existing_files (test_desktop.ScenarioTests.test_json_and_csv_export_all_events_and_preserve_existing_files) ... ok
+test_terminal_demo_does_not_require_a_desktop (test_desktop.ScenarioTests.test_terminal_demo_does_not_require_a_desktop) ... ok
+test_bounds_apply_in_both_modes_without_python_negative_indexing (test_monitor.PolicyTests.test_bounds_apply_in_both_modes_without_python_negative_indexing) ... ok
+test_complete_demo_result (test_monitor.PolicyTests.test_complete_demo_result) ... ok
+test_critical_register_changes_are_reported_and_restored (test_monitor.PolicyTests.test_critical_register_changes_are_reported_and_restored) ... ok
+test_denied_write_preserves_memory_including_existing_secret (test_monitor.PolicyTests.test_denied_write_preserves_memory_including_existing_secret) ... ok
+test_interrupt_policy_by_mode (test_monitor.PolicyTests.test_interrupt_policy_by_mode) ... ok
+test_log_keeps_all_session_events_and_counters_agree (test_monitor.PolicyTests.test_log_keeps_all_session_events_and_counters_agree) ... ok
+test_malformed_actions_do_not_mutate_state (test_monitor.PolicyTests.test_malformed_actions_do_not_mutate_state) ... ok
+test_normal_register_change_and_event_registers (test_monitor.PolicyTests.test_normal_register_change_and_event_registers) ... ok
+test_read_zero_flag_and_decision_carry_flag (test_monitor.PolicyTests.test_read_zero_flag_and_decision_carry_flag) ... ok
+test_reset_starts_clean_after_demo (test_monitor.PolicyTests.test_reset_starts_clean_after_demo) ... ok
+test_supervisor_can_use_protected_memory (test_monitor.PolicyTests.test_supervisor_can_use_protected_memory) ... ok
+test_user_cli_and_sti_preserve_interrupt_flag (test_monitor.PolicyTests.test_user_cli_and_sti_preserve_interrupt_flag) ... ok
+test_user_memory_boundaries (test_monitor.PolicyTests.test_user_memory_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.263s
+
+OK
